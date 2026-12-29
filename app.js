@@ -34,6 +34,15 @@ function play(id){const x=items.find(a=>a.id===id);if(!x)return;x.views=(x.views
  else {html=`<h2>${esc(x.title)}</h2><p>${esc(x.creator)}</p><p>Este protótipo só incorpora links de vídeo YouTube e áudio direto autorizado.</p><a class="primary" href="${esc(u)}" target="_blank" rel="noopener">Abrir conteúdo</a>`}
  $("#playerContent").innerHTML=html;$("#playerModal").classList.remove("hidden");}
 $("#playerClose").onclick=()=>$("#playerModal").classList.add("hidden");
+$("#copyWallet").onclick=async()=>{
+ const address=$("#supportWallet").textContent.trim();
+ try{
+  await navigator.clipboard.writeText(address);
+  $("#copyWalletNotice").textContent="Endereço copiado. Confirma sempre a rede TRC20 antes de enviar.";
+ }catch(e){
+  $("#copyWalletNotice").textContent="Copia manualmente o endereço acima e confirma a rede TRC20 antes de enviar.";
+ }
+};
 $("#search").oninput=render;
 document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(z=>z.classList.remove("active"));b.classList.add("active");currentFilter=b.dataset.filter;render();});
 $("#submitForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const u=String(f.get("url"));if(!/^https:\/\//i.test(u)){alert("Utiliza um endereço HTTPS.");return;}items.push({id:"u"+Date.now(),title:f.get("title"),creator:f.get("creator"),type:f.get("type"),url:u,description:f.get("description"),views:0,approved:false,emoji:f.get("type")==="music"?"🎵":"🎬"});save();e.target.reset();$("#submitNotice").textContent="Conteúdo enviado! Ficará pendente até ser aprovado pela administração neste protótipo.";};
