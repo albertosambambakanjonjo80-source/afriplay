@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10101b"><title>AfriPlay — Stream without borders</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">A</span>Afri<span>Play</span></a>
+  <nav><a href="#home" data-i18n="home">Início</a><a href="#videos" data-i18n="videos">Vídeos</a><a href="#music" data-i18n="music">Música</a><a href="#submit" data-i18n="submit">Enviar conteúdo</a></nav>
+  <div class="actions"><select id="lang" aria-label="Language"><option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option></select><button class="admin-btn" id="adminOpen" data-i18n="admin">Administração</button></div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-copy"><p class="eyebrow" data-i18n="heroEyebrow">ENTRETENIMENTO SEM FRONTEIRAS</p><h1 data-i18n="heroTitle">A tua próxima<br><em>descoberta</em> começa aqui.</h1><p class="hero-desc" data-i18n="heroDesc">Vídeos, música e histórias de todo o mundo, num só lugar.</p><div class="hero-actions"><a class="primary" href="#videos" data-i18n="explore">Explorar conteúdos</a><a class="secondary" href="#submit" data-i18n="beCreator">Ser criador</a></div></div>
+ <div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="hero-card"><span>AFRIPLAY ORIGINAL</span><div class="play-big">▶</div><b>Stories without borders.</b><small>FILM · MUSIC · CULTURE</small></div></div>
+</section>
+<section class="stats"><div><b id="statVideos">0</b><span data-i18n="published">Conteúdos publicados</span></div><div><b id="statCreators">0</b><span data-i18n="creators">Criadores</span></div><div><b>4</b><span data-i18n="languages">Idiomas</span></div></section>
+<section class="section" id="videos"><div class="section-head"><div><p class="eyebrow" data-i18n="curated">ESCOLHIDO PARA TI</p><h2 data-i18n="featured">Em destaque</h2></div><input id="search" type="search" placeholder="Pesquisar conteúdos..." data-i18n-placeholder="searchPlaceholder"></div><div class="filters"><button class="filter active" data-filter="all" data-i18n="all">Tudo</button><button class="filter" data-filter="video" data-i18n="video">Vídeos</button><button class="filter" data-filter="music" data-i18n="music">Música</button></div><div class="catalog" id="catalog"></div><p class="empty hidden" id="empty">Ainda não existem conteúdos publicados nesta categoria.</p></section>
+<section class="section music-section" id="music"><div class="section-head"><div><p class="eyebrow">AFRIPLAY AUDIO</p><h2 data-i18n="listen">Ouve e descobre</h2></div><span class="pill">♫ MUSIC</span></div><div id="musicList" class="music-list"></div></section>
+<section class="creator-band" id="submit"><div><p class="eyebrow" data-i18n="creatorSpace">ESPAÇO DO CRIADOR</p><h2 data-i18n="shareTalent">O teu talento merece ser visto.</h2><p data-i18n="creatorDesc">Envia o teu vídeo ou música. A equipa AfriPlay analisará o conteúdo antes da publicação.</p></div><a class="primary" href="#submissionForm" data-i18n="submitNow">Enviar conteúdo →</a></section>
+<section class="section form-section" id="submissionForm"><div class="section-head"><div><p class="eyebrow" data-i18n="submission">SUBMISSÃO</p><h2 data-i18n="sendWork">Publica o teu trabalho</h2></div></div>
+<form id="submitForm" class="form-grid"><label><span data-i18n="creatorName">Nome do criador</span><input name="creator" required maxlength="70" placeholder="Nome artístico"></label><label><span data-i18n="contentTitle">Título</span><input name="title" required maxlength="100"></label><label><span data-i18n="contentType">Tipo de conteúdo</span><select name="type"><option value="video">Vídeo</option><option value="music">Música</option></select></label><label><span data-i18n="contentUrl">Link do conteúdo (YouTube / áudio autorizado)</span><input name="url" type="url" required placeholder="https://..."></label><label class="wide"><span data-i18n="description">Descrição</span><textarea name="description" rows="3" maxlength="500"></textarea></label><label class="check wide"><input type="checkbox" required><span data-i18n="rights">Confirmo que tenho os direitos ou autorização para disponibilizar este conteúdo.</span></label><button class="primary wide" type="submit" data-i18n="sendForReview">Enviar para aprovação</button><p class="notice wide" id="submitNotice"></p></form></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">A</span>Afri<span>Play</span></a><p>© 2026 AfriPlay · <span data-i18n="footer">Entretenimento sem fronteiras.</span></p><small>Protótipo demonstrativo · Sem pagamentos reais</small></footer>
+<div class="modal hidden" id="adminModal"><div class="modal-box"><button class="close" id="adminClose">×</button><p class="eyebrow">AFRIPLAY CONTROL</p><h2 data-i18n="adminPanel">Painel administrativo</h2><p class="notice">Demonstração local: não é protegido por autenticação. Não publiques este painel na internet como está.</p><div class="admin-tabs"><button class="filter active" data-admin-tab="pending" data-i18n="pending">Pendentes</button><button class="filter" data-admin-tab="published" data-i18n="publishedTab">Publicados</button><button class="filter" data-admin-tab="stats" data-i18n="statistics">Estatísticas</button></div><div id="adminContent"></div></div></div>
+<div class="player-modal hidden" id="playerModal"><div class="player-box"><button class="close" id="playerClose">×</button><div id="playerContent"></div></div></div>
+<script src="app.js"></script>
+</body></html>
