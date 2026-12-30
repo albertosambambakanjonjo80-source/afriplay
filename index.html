@@ -30,9 +30,8 @@
       <option value="fr">FR</option>
       <option value="es">ES</option>
     </select>
-    <button class="admin-btn" id="adminOpen" data-i18n="admin">
-      Administração
-    </button>
+    <button class="admin-btn" id="authOpen" type="button">Entrar / Criar conta</button>
+    <button class="admin-btn" id="adminOpen" data-i18n="admin">Administração</button>
   </div>
 </header>
 
@@ -331,6 +330,34 @@
 
 </div>
 
+<div class="modal hidden" id="authModal" aria-modal="true" role="dialog" aria-labelledby="authTitle">
+  <div class="modal-box auth-box">
+    <button class="close" id="authClose" type="button" aria-label="Fechar">×</button>
+    <p class="eyebrow">AFRIPLAY ACCOUNT</p>
+    <h2 id="authTitle">Entrar na AfriPlay</h2>
+    <p id="authIntro" class="notice">Acede à tua conta ou cria uma nova.</p>
+    <form id="authForm" class="auth-form">
+      <label id="authNameWrap" class="hidden">Nome
+        <input id="authName" name="name" maxlength="70" autocomplete="name">
+      </label>
+      <label>Email
+        <input id="authEmail" name="email" type="email" required autocomplete="email">
+      </label>
+      <label>Palavra-passe
+        <input id="authPassword" name="password" type="password" minlength="6" required autocomplete="current-password">
+      </label>
+      <button class="primary" id="authSubmit" type="submit">Entrar</button>
+      <p id="authNotice" class="notice" aria-live="polite"></p>
+    </form>
+    <button id="authSwitch" class="auth-switch" type="button">Ainda não tens conta? Criar conta</button>
+    <button id="authLogout" class="secondary hidden" type="button">Terminar sessão</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script src="auth-ui.js"></script>
 <script src="app.js"></script>
 
 </body>
