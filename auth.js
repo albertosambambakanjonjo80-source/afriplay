@@ -9,7 +9,8 @@ async function registarUtilizador(nome, email, password) {
     options: {
       data: {
         display_name: nome
-      }
+      },
+      emailRedirectTo: "https://albertosambambakanjonjo80-source.github.io/afriplay/"
     }
   });
 
